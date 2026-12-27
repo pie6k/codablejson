@@ -31,6 +31,10 @@ describe("basic", () => {
     // expect(coder.decode({ $$date: date.toISOString() })).toEqual(date);
   });
 
+  it.each([/^\/api\/v1/, /[/]x/u, /\//gi])("round-trips slashes in %s", (pattern) => {
+    expectSerializeAndDeserialize(pattern);
+  });
+
   it("should encode and decode back properly all basic types", () => {
     expectSerializeAndDeserialize(new Date("2025-01-01T00:00:00.000Z"), {
       $$Date: "2025-01-01T00:00:00.000Z",
