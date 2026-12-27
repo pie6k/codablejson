@@ -175,8 +175,8 @@ export const $$regexp = codableType(
     return `/${source}/${flags}`;
   },
   (string) => {
-    const [source, flags] = string.split("/").slice(1);
-    return new RegExp(source, flags);
+    const delimiter = string.lastIndexOf("/");
+    return new RegExp(string.slice(1, delimiter), string.slice(delimiter + 1));
   },
   {
     isFlat: true,
